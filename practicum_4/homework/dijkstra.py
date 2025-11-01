@@ -4,6 +4,7 @@ from abc import ABC, abstractmethod
 
 import numpy as np
 import networkx as nx
+import math
 
 from practicum_4.dfs import GraphTraversal 
 from src.plotting.graphs import plot_graph
@@ -25,12 +26,25 @@ class DijkstraAlgorithm(GraphTraversal):
         pass
 
     def run(self, node: Any) -> None:
+        dist = {n: math.inf for n in self.G}
+        dist[node] = 0
 
-        ##########################
-        ### PUT YOUR CODE HERE ###
-        #########################
+        paths = {n: [] for n in self.G}
+        paths[node] = [node]
 
-        pass
+        visited = set()
+
+        while len(visited) < len(self.G):
+            u = min((n for n in self.G if n not in visited), key=lambda n: dist[n])
+
+            visited.add(u)
+            self.previsit(u, path=paths[u])
+
+            for v in self.G.neighbors(u):
+                weight = self.G[u][v].get("weight", 1.0)
+                if dist[u] + weight < dist[v]:
+                    dist[v] = dist[u] + weight
+                    paths[v] = paths[u] + [v]
 
 
 if __name__ == "__main__":
